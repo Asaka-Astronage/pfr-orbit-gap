@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\spanop}{span}
+\DeclareMathOperator{\KL}{D_{\mathrm{KL}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Orbit-Gap Bounds for Entropic Subgroup Approximation on Finite Abelian Groups}
+\author{Asaka-Astronage}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a nontrivial finite abelian group and let $S \le \Aut(G)$ be any subgroup of automorphisms, not necessarily abelian, equipped with the uniform probability measure. For a probability law $Y$ on $G$, define the orbit-averaged entropic Ruzsa distance $Q = \E_{c \in S} d[Y; cY]$, the $S$-invariant subgroup distance $b_S(Y) = \min_{V \le G:\, cV = V\ (\forall c \in S)} d[Y; U_V]$, and the dual orbit chord gap $\eta = \min(1, \min_{\chi(z) \ne 1} \max_{c \in S} |1 - \chi(cz)|)$. Adapting Raghavan's conditional-fibre recurrence to $S$-averaged distances and orbit-averaged Fourier second moments, we prove that
+\[
+  b(Y) \le b_S(Y) \le C\, Q \log\!\left(2 + \frac{Q}{\eta}\right)
+\]
+with an absolute constant $C > 0$ independent of $G$, $S$, and $Y$. Under uniform positive orbit gaps ($\eta = \Theta(1)$), the dependence on ambient group order and exponent disappears completely, yielding exponent-independent quasilinear bounds for doubling on all odd-order groups, tripling on all abelian $2$-groups, scalar unit actions on all finite abelian groups, and linear-invariant cones over $\F_q^n$. Specializing to $S = \{1\}$ at exponent $m$ recovers $b(Y) \ll k \log(2 + mk)$ ($k = d[Y; Y]$), which we also show can be deduced directly from Raghavan (\texttt{arXiv:2512.11217v2}, Propositions 3.1 and 4.2--4.3) and Green--Manners--Tao (\texttt{arXiv:2306.13403v3}). We establish order-sharpness of $\log(1/\eta)$ and $\log m$ via prime-field intervals, determine the exact order $\Theta(k\log p)$ of the full-scalar dilation average over $\F_p^n$, and exhibit a proper-box counterexample ruling out naive line-pigeonhole extractions of the cone corollary from Raghavan's convex-progression cover.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+All logarithms are natural unless a base is displayed. For probability laws $X, Z$ on a finite abelian group $G$, the entropic Ruzsa distance is
+\[
+  d[X; Z] = H(X' - Z') - \tfrac{1}{2}H(X) - \tfrac{1}{2}H(Z),
+\]
+using independent copies $X', Z'$. Write $U_D$ for the uniform law on a nonempty finite set $D \subseteq G$, and $b(Y) = \min_{V \le G} d[Y; U_V]$. For $S \le \Aut(G)$ with uniform probability measure and dual action $(c^*\chi)(x) = \chi(cx)$ on $\widehat{G}$, define
+\[
+  q(F, J) = \E_{c \in S} d[F; cJ], \qquad Q = q(Y, Y), \qquad
+  b_S(Y) = \min_{\substack{V \le G \\ cV = V\ (\forall c \in S)}} d[Y; U_V].
+\]
+For nontrivial $G$, define the chord gap
+\[
+  \Delta = \Delta(G, S) = \min_{\substack{\chi \in \widehat{G},\, z \in G \\ \chi(z) \ne 1}} \max_{c \in S} |1 - \chi(cz)|, \qquad
+  \eta = \eta(G, S) = \min(1, \Delta).
+\]
+
+\begin{theorem}[Orbit-gap subgroup approximation]\label{thm:main}
+There exists an absolute constant $C > 0$ such that for every nontrivial finite abelian group $G$, every subgroup $S \le \Aut(G)$, and every probability law $Y$ on $G$,
+\begin{equation}\label{eq:main}
+  b(Y) \le b_S(Y) \le C\, Q \log\!\left(2 + \frac{Q}{\eta}\right).
+\end{equation}
+No commutativity of $S$, symmetry of $Y$, or parity hypothesis on $|G|$ is required.
+\end{theorem}
+
+\begin{corollary}[Exponent-independent bounds under absolute gaps]\label{cor:abs}
+\begin{enumerate}
+  \item For any integer $a \ge 2$ coprime to $|G|$ and $S = \langle a \rangle$, $\Delta(G, S) \ge D_a := 2\sin(\pi/(a+1))$ (attained on $\Z/(a+1)\Z$), giving $b_S(Y) \ll Q \log(2 + aQ)$. In particular, doubling ($a=2$, $D_2 = \sqrt{3}$) on all odd-order finite abelian groups and tripling ($a=3$, $D_3 = \sqrt{2}$) on all abelian $2$-groups have $\eta = 1$. Any law on an odd-order group satisfying $2Y \stackrel{d}{=} Y$ obeys $b(Y) \ll k\log(2+k)$ uniformly in $G$, where $k = d[Y;Y]$.
+  \item For every finite abelian group $G$ of exponent $m > 1$, the full unit group $S = (\Z/m\Z)^\times$ satisfies $\Delta \ge 1$ (attained at $m=6$). Moreover, there exists a single cyclic CRT unit action with $\Delta \ge 2\sin(\pi/12)$.
+  \item Let $A \subset \F_q^n$ be a cone ($0 \in A$, $\F_q^\times A = A$) with doubling $K = |A+A|/|A|$ and $L = \log(2K)$. There exists an $\F_q$-linear subspace $V \le \F_q^n$ with $|V| \le |A|\exp(O(L\log(2+L)))$ and $|A \cap V| \ge |A|\exp(-O(L\log(2+L)))$, uniformly in $q$ and $n$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Identity action at exponent $m$]\label{cor:id}
+For every finite abelian group $G$ of exponent $m > 1$ and every law $Y$ on $G$ with $k = d[Y; Y]$,
+\[
+  b(Y) \ll k \log(2 + mk).
+\]
+Equivalently, any nonempty $A \subset G$ with $|A+A| \le K|A|$ and $L = \log(2K)$ is covered by $\exp(O(L\log(2+mL)))$ cosets of a subgroup $V \le G$ with $|V| \le |A|\exp(O(L\log(2+mL)))$.
+\end{corollary}
+
+\begin{remark}[Credit to Raghavan v2 and GMT]
+Corollary~\ref{cor:id} follows immediately from Theorem~\ref{thm:main} at $S = \{1\}$, where $Q = k$ and $\Delta = 2\sin(\pi/m)$. Neither version of Raghavan (\texttt{arXiv:2512.11217v1/v2}) states this sum-of-logs bound explicitly, and spanning the convex coset progression in Raghavan Theorem~1.4 gives the product $O(L\log(2+L)\log m)$. However, Corollary~\ref{cor:id} can also be deduced directly from Raghavan v2 Propositions 3.1 and 4.2--4.3 together with Green--Manners--Tao (\texttt{arXiv:2306.13403v3}, Propositions 1.2--1.3) by inflating the doubling horizon in the penalty functional and setting the Bohr radius to $1/(2m)$ (see \texttt{PRIOR\_WORK.md}). The genuinely new content of Theorem~\ref{thm:main} is the arbitrary-automorphism orbit-gap estimate and the resulting elimination of $\log m$ under uniform positive orbit gaps.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We use standard properties of entropic Ruzsa distance on abelian groups: nonnegativity, symmetry, the triangle inequality, $|H(X)-H(J)| \le 2d[X;J]$, and $d[J;-J] \le 3d[J;J]$ (GGMT, \texttt{arXiv:2404.02244}, Proposition~A.1). Simultaneous application of any $g \in \Aut(G)$ preserves $d$. Inversion permutes $S$, so $q$ is symmetric; replacing $(F,J)$ by $(gF,hJ)$ reindexes $c$ as $g^{-1}ch$, so $q$ is invariant under independent left actions on either argument even for nonabelian $S$. Averaging the triangle inequality gives $d[F;F] \le 2q(F,J)$ and $d[Y;gY] \le 2Q$ for every $g \in S$.
+
+\subsection{Conditional sums and the distance recurrence}
+
+Set
+\[
+  T = \lceil 10^7(1+Q)^2/\eta^2 \rceil, \qquad N = T^4, \qquad \lambda = \frac{1}{1000\log(2N)}.
+\]
+By compactness and continuity of Shannon entropy, choose a minimizing pair $(F,J)$ for $q(F,J) + \lambda(q(F,Y) + q(J,Y))$ over all pairs of laws on $G$. Write $\kappa = q(F,J)$ and $k_F = d[F;F]$. Comparing with $(Y,Y)$ yields $\kappa \le (1+2\lambda)Q$, $q(F,Y) \le (1+2\lambda)Q/\lambda$, and $k_F \le 2\kappa$.
+
+For fixed lists $a,b \in S^j$, let $P_a, R_b$ be the laws of $\sum_{i=1}^j a_i F_i$ and $\sum_{i=1}^j b_i J_i$ for independent copies. In expectations, $a,b$ are independent i.i.d.\ uniform lists in $S^j$. Define $h_j^F = \E_a H(P_a)$, $h_0^F = 0$, $\delta_j^F = h_j^F - h_{j-1}^F$, $D_j = \E_{a,b} q(P_a, R_b)$, and likewise $h_j^J, \delta_j^J$. Left-multiplying $a$ by $a_1^{-1}$ sets the first coefficient to the identity while leaving the rest i.i.d.\ uniform and preserving $H(P_a)$ and $q(P_a,R_b)$. With fully randomized lists, $D_j = \E_{a,b} d[P_a;R_b]$ and $D_1 = \kappa$. Data processing for mutual information shows that $\delta_j^F$ and $\delta_j^J$ are nonnegative and nonincreasing in $j$.
+
+For $j \ge 2$, normalize $a_1 = b_1 = \mathrm{id}$ and fix the remaining coefficients. Write $V = F_1 + V_0$, $W = J_1 + W_0$, and let $F_v, J_w$ be the conditional laws of $F_1, J_1$ given $V=v, W=w$. For each fixed $c \in S$,
+\[
+  d[F;cJ] + d[V_0;cW_0] \ge d[V;cW] + \E_{v,w} d[F_v;cJ_w].
+\]
+Indeed $(F_1-cJ_1, V_0-cW_0)$ has the same joint entropy as $(V-cW, F_1-cJ_1)$, conditioning further on $(V,W)$ lowers entropy (knowing $cW$ is equivalent to knowing $W$), and the input entropies match by the chain rule. Averaging over $c \in S$ gives $\kappa + D_{j-1} \ge D_j + \E q(F_v, J_w)$. For the reference penalty, conditioning outputs on $V$ decreases entropy on average while the input change contributes $\frac{1}{2}I(F_1;V) = \frac{1}{2}(H(V)-H(V_0))$, so $\E_v q(F_v,Y) - q(F,Y) \le \frac{1}{2}(H(V)-H(V_0))$. Minimality of $(F,J)$ against every fibre pair $(F_v, J_w)$, averaged over lists, gives
+\begin{equation}\label{eq:rec}
+  D_j \le D_{j-1} + \frac{\lambda}{2}\big(\delta_j^F + \delta_j^J\big).
+\end{equation}
+
+For three independent randomized length-$t$ sums $P, P'$ (of $F$) and $R$ (of $J$), the triangle inequality through $R, -R$ together with $d[R;-R] \le 3d[R;R]$ and $d[R;R] \le 2\E_P d[R;P]$ gives $h_{2t}^F - h_t^F = \E d[P;-P'] \le 8D_t$, and similarly for $J$. Taking $t = \lfloor j/2 \rfloor \ge j/3$ ($j \ge 2$), monotonicity gives $\delta_j^F, \delta_j^J \le 24 D_t / j$. Iterating \eqref{eq:rec} on $M_j = \max_{1 \le i \le j} D_i$ costs at most $\exp(24\lambda\sum_{j=2}^N 1/j) < 2$, whence for all $2 \le j \le N$:
+\begin{equation}\label{eq:growth}
+  D_j \le 2\kappa, \qquad \delta_j^F \le \frac{96Q}{j}, \qquad h_j^F - H(F) \le 96Q\log j.
+\end{equation}
+
+\subsection{The common coset and its $S$-invariance}
+
+Set $s = T$, $\mu_a = P_a$ for a fully random length-$s$ list, and $\nu_a = \mu_a * F$. Normalizing the extra summand's coefficient to the identity shows its mean entropy gain is $\delta_{s+1}^F$. For independent $x \sim F$, mutual information and Pinsker's inequality give
+\[
+  \E_{x,a} \KL(\tau_x \mu_a \Vert \nu_a) = \delta_{s+1}^F, \qquad
+  \E_{x,a} \|\tau_x \mu_a - \nu_a\|_1 \le \sqrt{192Q/T} \le \eta/80.
+\]
+By Markov's inequality there is a set $E \subseteq G$ with $\Pr(F \in E) \ge 0.9$ on which $\E_a \|\tau_x \mu_a - \nu_a\|_1 \le \eta/8$. Put
+\[
+  M(\chi) = \E_{c \in S} |\widehat{F}(c^*\chi)|^2, \qquad
+  \Gamma = \{\chi \in \widehat{G} : M(\chi)^s \ge 1/2\}, \qquad V = \Gamma^\perp.
+\]
+Independence gives $\E_a |\widehat{\mu}_a(\chi)|^2 = M(\chi)^s$. For $x,y \in E$ and $\chi \in \Gamma$,
+\[
+  |1 - \chi(x-y)|\,\E_a|\widehat{\mu}_a(\chi)| \le \E_a\|\tau_x\mu_a - \tau_y\mu_a\|_1 \le \eta/4,
+\]
+and $\E_a|\widehat{\mu}_a(\chi)| \ge M(\chi)^s \ge 1/2$, so $|1 - \chi(x-y)| \le \eta/2 < \Delta$. Replacing $\chi$ by $g^*\chi$ reindexes $c$ as $gc$ in $M$, so $\Gamma$ is $S^*$-stable. By definition of $\Delta$, $\chi(x-y) = 1$ for all $\chi \in \Gamma$, hence $E - E \subseteq V$ and $V$ is $S$-invariant. Thus one coset of $V$ carries $F$-mass at least $0.9$.
+
+\subsection{Size, tails, transfer, and small distances}
+
+Green--Manners--Tao (\texttt{arXiv:2306.13403v3}, Proposition~1.2(i) at $C=4$) gives a nonempty finite set $B \subseteq G$ with $e = d[F; U_B] \le 6k_F + \log 2 \le 24Q + \log 2$ and $|H(F) - \log|B|| \le 2e$. Set $u = T^2$, $r = su+1 \le N$, and fix the first coefficient of a length-$r$ list to the identity. Data processing gives
+\[
+  \E_a H(P_a - U_B) \le h_r^F - H(F) + H(F - U_B) \le \log|B| + J_0, \qquad J_0 = 96Q\log r + 2e.
+\]
+With uniform probability on $\widehat{G}$ and counting measure on $G$, Parseval, collision entropy, and Jensen yield
+\[
+  \int_{\widehat{G}} |\widehat{F}|^2 M^{su} |\widehat{U_B}|^2 = \E_a \|p_{P_a - U_B}\|_2^2 \ge |B|^{-1} e^{-J_0}.
+\]
+The integral off $\Gamma$ is at most $2^{-u}/|B|$ and on $\Gamma$ at most $|\Gamma|/|G|$. Since $u\log 2 \ge J_0 + \log 2$, finite abelian duality gives $|V| = |G|/|\langle\Gamma\rangle| \le |G|/|\Gamma| \le 2|B|e^{J_0}$, so $\log|V| - H(F) \le \log 2 + J_0 + 2e$.
+
+Let $Z = F \bmod V$, with outside mass $v \le 0.1$ and outside conditional entropy $h_o$. Then $H(Z) = h_2(v) + v h_o$ and $H(Z-Z') \ge 2v(1-v)h_o$. Since $k_Z \le k_F$, $v(1-2v)h_o \le k_F + h_2(v)$, yielding $H(Z) \le \frac{5}{4}k_F + \frac{9}{4}\log 2$. Hence $d[F; U_V] = H(Z) + \frac{1}{2}(\log|V| - H(F)) \ll 1 + Q\log(2T)$, and averaging the triangle inequality through $cF$ gives $d[Y; U_V] \le q(Y,F) + d[F; U_V] \ll 1 + Q\log(2T)$.
+
+For small $Q$, let $\epsilon_0 > 0$ be the absolute constant of GMT Proposition~1.3, and set $q_0 = \min(\epsilon_0/2, (\log 2)/100)$. If $Q \le q_0$, then $d[Y;Y] \le 2Q \le \epsilon_0$, supplying a subgroup $H \le G$ with $d[Y; U_H] \le 24Q$. For every $g \in S$, the triangle inequality through $Y, gY$ gives $\log[H : H \cap gH] = d[U_H; U_{gH}] \le 50Q < \log 2$, forcing $gH = H$. For $Q > q_0$, the additive constant is absorbed and $\log(2T) \ll \log(2 + Q/\eta)$. \qed
+
+\section{Multipliers, Cones, and a Proper-Box Counterexample}
+
+The chord gaps in Corollary~\ref{cor:abs} follow directly:
+\begin{itemize}
+  \item For $a \ge 2$ coprime to $|G|$ and $\chi(z) = e^{2\pi i \theta} \ne 1$, $t = \max_{j \ge 0} \|a^j\theta\| < 1/(a+1)$ is impossible since $\min(at, 1-at) > t$ at a maximizer; thus $\Delta \ge 2\sin(\pi/(a+1))$, attained on $\Z/(a+1)\Z$.
+  \item For $S = (\Z/m\Z)^\times$, reduction onto $(\Z/d\Z)^\times$ ($1 < d \mid m$) is surjective; the units $(d-1)/2$ (odd $d \ge 3$), $d/2-1$ ($4 \mid d$), $d/2-2$ ($d \equiv 2 \pmod 4$, $d \ge 6$), and $1$ ($d=2$) give centered norm $\ge 1/6$ and $\Delta \ge 1$ (sharp at $d=6$).
+  \item For the single cyclic CRT generator $g \equiv 2 \pmod{m_{\mathrm{odd}}}$, $g \equiv 3 \pmod{m_2}$, writing $t_j = u_j + v_j$ gives $u_j = 3t_j - t_{j+1}$ and $v_j = t_{j+1} - 2t_j$; escape of $u_j$ to $1/3$ or $v_j$ to $1/4$ forces $\max_j \|t_j\| \ge 1/12$, so $\Delta \ge 2\sin(\pi/12)$.
+  \item For a cone $A \subset \F_q^n$ with $S = \F_q^\times$ and $Y = U_A$, Theorem~\ref{thm:main} gives a subspace $V$ with $d = d[U_A; U_V] = O(L\log(2+L))$, hence $|V| \le |A|e^{2d}$, a coset $x+V$ of size $\ge e^{-2d}|A|$, and at most $Ke^{2d}$ occupied cosets. If $x \notin V$, the $q-1$ scalar multiples of $x+V$ imply $q-1 \le Ke^{2d}$, so replacing $V$ by $V + \F_q x$ gives Corollary~\ref{cor:abs}(3).
+\end{itemize}
+
+\begin{proposition}[Proper-box counterexample to naive Raghavan-plus-lines extraction]
+Fix $h \ge 4$ and let $p \to \infty$ through primes. Put $s = \lfloor \log p \rfloor$, $d = s+1$, $W = \F_p^s$, $D = \F_p^d$, and let $D_1 \subset D$ be the union of the $d$ coordinate axes. In $W \oplus D$, define the cone $A = W \times D_1$ and proper symmetric box $P = I^s \times \{-1,0,1\}^s \times \{0\}$, where $I = [-\lfloor p/(4h)\rfloor, \lfloor p/(4h)\rfloor] \pmod p$. Then $K = |2A|/|A| \asymp sp$ (so $p \le K^4$ and $L \asymp \log p$), $P$ has dimension $2s$ and size $|P| \le |A|e^{O(L)}$, and $A$ is covered by $\exp(O_h(L))$ translates of $P$. However: (i) the last axis of $A$ meets every translate of $P$ in at most one point; (ii) every richest intersection $|A \cap (x+P)| = |I|^s(1+2s)$ has affine span of dimension $2s$, with log-size excess $\Theta((\log p)^2) \gg L\log(2+L)$; (iii) $hP$ contains no affine line; and (iv) for every fixed $j \ge 1$, $jA$ misses that span for large $p$.
+\end{proposition}
+
+\section{Scalar-Dilation Cost and Interval Sharpness over $\F_p^n$}
+
+\begin{proposition}\label{prop:scalar}
+Let $G = \F_p^n$ (odd prime $p$), $k = d[Y;Y]$, $g(c) = d[Y;cY]$ ($c \ne 0$), and $Q_* = \E_{c \ne 0} g(c)$. Representing $c$ by $a \in \Z$ with $1 \le |a| \le (p-1)/2$,
+\[
+  g(c) \le (2 + 5\lfloor\log_2|a|\rfloor)k, \qquad
+  k \le \max_{c \ne 0} g(c) \le 2Q_*, \qquad
+  Q_* \le \max_{c \ne 0} g(c) \ll k\log p.
+\]
+Moreover, for $I = \{0, \dots, \lfloor\sqrt{p}\rfloor - 1\} \subset \Z/p\Z$, $k \to 1/2$, $b(U_I) = \frac{1}{4}\log p + o(1)$, and $Q_* = \frac{1}{2}\log p + O(1)$.
+\end{proposition}
+
+\begin{proof}
+Let $X,Y,B$ be i.i.d.\ copies of $Y$, $h = H(Y)$, and $F(a) = H(X - aY) - h$. For any $U,V$ and independent $B'$, $(U-B', B'+V)$ determines $U+V$ and has conditional entropy at least $H(B')$ given $U+V$, so $H(U+V) \le H(U-B') + H(B'+V) - H(B')$. Also $H(X-B\pm Y) \le h+2k$ by data processing and symmetry of $X-B$. Taking $(U,V,B') = (X \mp Y, -aY, B)$ gives $F(a\pm 1) \le F(a)+2k$ (hence $F(2) \le 3k$), and taking $(X, -2aY, 2B)$ gives $F(2a) \le F(2)+F(a) \le F(a)+3k$. Binary expansion of $|a|$ from $F(1)=k$ or $F(-1) \le 2k$ yields the upper bound (matching GGMT Lemma~A.3(ii)).
+
+For the interval $I$ of length $N = \lfloor\sqrt{p}\rfloor$, the unwrapped triangular difference law gives $k = \frac{2}{N}\sum_{j=1}^{N-1}(j/N)\log(N/j) \to 2\int_0^1 t\log(1/t)\,dt = 1/2$, while $b(U_I) = \frac{1}{2}\min(\log N, \log(p/N)) = \frac{1}{4}\log p + o(1)$. Two i.i.d.\ nonzero differences collide for a unique $c \in \F_p^\times$, so the average collision probability of $X - cY$ is $N^{-2} + (1-N^{-1})^2/(p-1)$. By Shannon $\ge$ collision entropy and Jensen, $Q_* \ge \log N - \log(1 + (N-1)^2/(p-1)) \ge \log N - \log 2$, and $g(N) = \log N$.
+\end{proof}
+
+\begin{remark}
+Because $K = |I+I|/|I| < 2$ on $I \subset \F_p$, Proposition~\ref{prop:scalar} also refutes Kazemi Moghadam (\texttt{arXiv:2512.04433v3}, Theorem~8.1) as printed, which asserts a field-uniform $K^C$ coset cover by a subspace of size at most $K^C|A|$.
+\end{remark}
+
+\section{References}
+\begin{itemize}
+  \item W.~T.~Gowers, B.~Green, F.~Manners, and T.~Tao, \emph{Marton's conjecture in abelian groups with bounded torsion}, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (and \texttt{arXiv:2404.02244}), 2024.
+  \item B.~Green, F.~Manners, and T.~Tao, \emph{Sumsets and entropy revisited}, \texttt{arXiv:2306.13403v3}, 2023.
+  \item R.~Raghavan, \emph{Improved bounds for the Freiman--Ruzsa theorem}, \texttt{arXiv:2512.11217v2}, 2025/2026.
+  \item T.~Sanders, \emph{On the Bogolyubov--Ruzsa lemma}, Anal.\ PDE 5 (2012), 627--655 (\texttt{arXiv:1011.0107}).
+  \item T.~Sanders, \emph{The structure theory of set addition revisited}, Bull.\ Amer.\ Math.\ Soc.\ 50 (2013), 93--127 (\texttt{arXiv:1212.0458}).
+\end{itemize}
+\end{document}
