@@ -1,5 +1,7 @@
 # Verification & Audit Record
 
+[Lean verification, hypotheses and reproducible axiom audit](lean/README.md)
+
 ## Mathematical Proofs
 
 Every theorem, lemma, and counterexample in [PAPER.md](PAPER.md) / [paper.tex](paper.tex) underwent independent cross-family adversarial review:

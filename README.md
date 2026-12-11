@@ -1,5 +1,7 @@
 # Orbit-Gap Bounds for Entropic Subgroup Approximation on Finite Abelian Groups
 
+[Lean 4 verification of Theorem 1 under the two GMT inputs](lean/README.md) · [Prime-field computations and draft orbit applications](supplements/prime-field-gaps/README.md)
+
 A self-contained proof and prior-art benchmark for an automorphism-averaged, quasilinear entropic subgroup approximation theorem on arbitrary finite abelian groups.
 
 ## Main Theorem
