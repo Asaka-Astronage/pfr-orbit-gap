@@ -80,3 +80,7 @@ python3 -B scripts/verify_certificate.py
 - **Verification status:** All proofs in [PAPER.md](PAPER.md) and [paper.tex](paper.tex) passed independent line-by-line cross-family adversarial review (including primary-source verification of Green–Manners–Tao `arXiv:2306.13403v3` Propositions 1.2–1.3 and Raghavan `arXiv:2512.11217v2`). **Human expert peer review is pending.**
 - **Open problem:** Removing the final logarithmic factor to obtain the linear bound $b_S(Y) \ll Q$ (which specializes at $p = 2, S = \{1\}$ to binary PFR and at $S = \mathbb{F}_p^\times$ to the optimal-order $b(Y) \ll k \log p$ over all prime fields) remains open.
 - **AI workflow attribution:** Problem formulation and dyadic-average program orchestration were developed with Gemini (Neon); main proofs, generalizations, counterexamples, and prior-art benchmark calculations were produced by Codex (`gpt-6.2-astra`); independent line-by-line adversarial audits and literature checks were performed by Claude.
+
+## Supplementary calculations for the orbit-gap theorem
+
+The fixed-field counterexample and the tests for stronger entropy estimates appear in the [supplementary calculations](supplements/README.md).
